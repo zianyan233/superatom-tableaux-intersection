@@ -1,0 +1,7 @@
+'Superatom.Bins.real_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Superatom.Bins.source_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Superatom.Bins.source_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Superatom.Bins.strict_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Superatom.Bins.carrier_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Superatom.Tableaux.Paper.reduction_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Superatom.Tableaux.Paper.original_tableaux' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1001 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,microtype,xcolor,hyperref}
+\geometry{a4paper,left=28mm,right=28mm,top=23mm,bottom=25mm}
+\definecolor{ink}{HTML}{1B4B6B}
+\hypersetup{colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Super atoms by intersection of marked affine words},
+pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rw}{\operatorname{rw}}
+\newcommand{\ins}{\operatorname{Ins}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cat}{\mathcal T}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\atoms}{\mathbb A}
+\newcommand{\rec}{\operatorname{Rec}}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\Le}{\preceq}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\Rs}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\SSYT}{\operatorname{SSYT}}
+\newcommand{\tail}{\bar\mu}
+% Replace only after the frozen final producer and independent import both pass.
+\newcommand{\TableauKernelStatus}{The direct tableau formalization passed full Lean~4.33.1 compilation and independent import of its endpoint.}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{\vspace{-2em}\bfseries Super atoms by intersection\\of marked affine words}
+\author{Yuanhongde Wang}
+\date{December 2026 \quad\textit{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an argument identifying the tableaux in the $k$-Schur Catalan
+expansion of Blasiak, Morse and Pun with the super atom of Lapointe,
+Lascoux and Morse. The essential statement is an intersection theorem:
+a katabolism boundary which increases strictly up to its cap can be
+replaced by two weaker tests, one constant on the greedy blocks and one
+fully rectifying its first row. We prove the intersection on individual
+crystal elements. The key device is an attained minimum formula for
+affine rank lifts, together with a saturated-rank invariant along the
+three words. To recover the atom recursion we use Choi's strict carrier
+result and two different integer perturbations for equal first parts.
+We also describe a separate tableau-level formal proof and its
+connection to the two source definitions.
+\end{abstract}
+
+\section{The set equality and its two tests}\label{sec:start}
+
+Use English tableaux, weak along the rows and strict down the columns.
+The row word $\rw(T)$ reads each row from left to right and the rows
+from bottom to top. Write $\ins(w)$ for ordinary row insertion of a
+word $w$. Fix a partition $\mu=(\mu_1,\ldots,\mu_n)$ with positive
+parts. Its tableaux have $\mu_i$ copies of $i$ and arbitrary shape.
+A boundary is a weakly increasing list $h$ with $i\le h_i\le n$.
+It describes the upper root ideal
+$\Psi(h)=\{(i,j):1\le i<j\le n,\ j>h_i\}$.
+Let $\cat_h(\mu)$ denote the set of $\Psi(h)$-katabolizable tableaux
+of this content.
+
+Here is the test in the row-sweep form of \cite[Definition~4.2]{Choi};
+see also \cite[Proposition~6.15]{BMP}. Keep $n$ row positions, padding
+by empty rows. At stage $i$ require every copy of $i$ in the current
+first row. Delete these copies and move the residual row to the bottom.
+Set $d_i=h_i-i+1$. At positions $n-1,n-2,\ldots,d_i$ successively
+rectify the two consecutive rows starting there: for current upper $U$
+and lower $V$, use the two rows of $\ins(VU)$, allowing an empty lower
+row. There is no sweep when $d_i=n$. Only the test matters at $i=n$.
+We retain the original letter names instead of decrementing after
+each removal. Intermediate arrays need not be straight tableaux.
+
+\begin{theorem}\label{main}
+For every $k$-bounded partition $\mu$, put
+\[
+                  H_i=\min(n,i+k-\mu_i).
+\]
+Then $\cat_H(\mu)=\atoms^{(k)}_\mu$, the super atom in
+\cite[Definition~2]{LLM}. This is the set equality in
+\cite[\S2.6, Conjecture~2.22]{BMP}.
+\end{theorem}
+
+To compare with the published equation, allow a tuple of length
+$\ell\ge n$ with $\mu_{n+1}=\cdots=\mu_\ell=0$. Its prescribed
+one-based stop is
+\[
+ s_i=\min\{k-\mu_i+1,\ell-i+1\},\qquad
+ i+s_i-1=\min\{\ell,i+k-\mu_i\}.
+\]
+Since the first entry of the minimum is weakly increasing in $i$
+and the second decreases by one, we have $s_{i+1}\ge s_i-1$.
+Thus Proposition~6.15 and Remark~6.16 of \cite{BMP} apply:
+the column insertion of Definition~2.13 is the descending pair
+sweep of Definition~6.8 at each required step. This uses the fact
+that the suffix into which the last row is inserted is straight
+at those steps; it does not identify the two insertion definitions
+on arbitrary tabloids.
+
+A tableau with these contents has at most $n$ nonempty rows by
+column strictness. Before the first $i$ with $i+k-\mu_i\ge n$,
+each extra empty row simply passes the bottom input up to position
+$n$: the insertion tableau of a weak row followed by the empty
+word is that same row. Thus the two procedures have the same
+first $n$ rows up to that stage. At any later removal $j$, in either
+convention the stop is at least $n-j+1$, so the sweep cannot touch
+the first $n-j$ rows after the row shift. These are precisely the
+rows about to be tested in the remaining positive stages. Each
+test compares the first row's letter count to the full original
+multiplicity, which is unchanged by sweeps. The positive tests
+therefore agree in both conventions, even if an extra row differs
+later. After their success no letters remain, so all zero-tail
+tests are vacuous. For empty content both definitions select only
+the empty tableau. The theorem is therefore the equality for
+the full permitted tuple, not only its positive prefix.
+
+For a general $h$, define $P=p(h)$ greedily. Start at $b=1$ and
+put $P_i=h_b$ through $b\le i\le h_b$. Repeat at $b=h_b+1$ until
+the list ends. Put $Q=(1,h_2,\ldots,h_n)$. Our central result is
+independent of $k$.
+
+\begin{theorem}[Boundary intersection]\label{inter}
+Suppose $h_i<h_{i+1}$ whenever $h_i<n$. For every positive
+partition content $\mu$ of length $n$,
+\[
+          \cat_h(\mu)=\cat_P(\mu)\cap\cat_Q(\mu).
+\]
+\end{theorem}
+
+The hypothesis is substantive. With content $(1^7)$ and
+$h=(3,3,3,5,7,7,7)$ the rows $14/25/3/6/7$, in order from the top,
+pass both relaxed tests but fail the seventh test for $h$. Even for
+the boundary of Theorem~\ref{main} the two tests are not redundant:
+at $k=3$ the rows $11/23$ pass only the block test, and
+$112/2/3$ pass only the peeled test.
+
+We first explain the reduction of Theorem~\ref{main} to
+Theorem~\ref{inter}. The latter occupies the remaining sections.
+An important distinction throughout is that a character equality
+alone need not identify a particular subset of tableaux.
+
+\section{The block filter and the carrier}\label{sec:tableaux}
+
+\subsection{Rectification of successive residues}
+
+For a weak row $U$ let $U_{\le t}$ count letters at most $t$, and
+similarly for $U_{<t}$. Two such rows $U,V$ in that order are
+straight if and only if $V_{\le t}\le U_{<t}$ for every $t$.
+
+\begin{lemma}\label{rows}
+If a weak row $A$ is put below a straight tableau $B$, one
+bottom-to-top sweep through these rows yields
+$\ins(A\,\rw(B))$.
+\end{lemma}
+\begin{proof}
+For current upper row $U$ and carrier $C$, let $D$ be the lower
+row of $\ins(CU)$. Row insertion of the increasing word $U$ bumps
+an increasing sequence from $C$. If $C_t$ counts letters equal to
+$t$, then
+\[
+            D_{\le t}=\min(D_{<t}+C_t,\ U_{<t}).
+\]
+Indeed each letter of $U$ that bumps a value at most $t$ is smaller
+than $t$. If a $t$ remains unbumped, every letter of $U$ smaller
+than $t$ has bumped a value at most $t$: it could not skip that
+available $t$. The upper output contains $U$ as a multiset.
+
+Suppose the preceding pair used upper $V$ and produced this carrier
+$C$ and lower row $W$. We have $C\supseteq V$ as multisets,
+$W_{\le t}\le V_{<t}$, and $V_{\le t}\le U_{<t}$ by straightness of
+the original tableau. The displayed recurrence gives
+$D_{\le t}\ge V_{\le t}$ by induction on $t$. Thus
+$D_{<t}\ge V_{<t}\ge W_{\le t}$, the only new interface needing a
+check. Induction up the sweep proves straightness. Every pair operation
+preserves the plactic class, so uniqueness of the straight representative
+gives the result.
+\end{proof}
+
+At a block starting at $b$, the length is
+$L=\min(n-b+1,k-\mu_b+1)$, exactly the $k$-split rule in
+\cite[\S3]{LLM}. In the incoming tableau write the first $L$ rows
+as $R_1,\ldots,R_L$, with the lower tableau denoted by $B$. The
+$j$th removal in the block has $d=L-j+1$, so it does not touch the
+$L-j$ rows yet to be tested in the block. Its tests therefore require
+all copies of $b+j-1$ in $R_j$ for each $j$. To see that this is
+exactly the filter in \cite[(3.8)--(3.9)]{LLM}, the removed shape is
+the Ferrers prefix of row lengths
+$\mu_b,\ldots,\mu_{b+L-1}$. Its southwest corner in the French
+diagram is the first cell of $R_1$ in our convention; it contains
+the least remaining letter, $b$. Thus the apparent shift in the
+definition of $S(\lambda)$ is forced. In a straight tableau whose
+shape and evaluation are this shifted partition, all copies of its
+least letter fill its first row: no such copy can have an upper
+neighbour in the English diagram, and the number of copies equals
+that row's length. Apply the same argument after deleting the first
+row. Hence the shifted evaluation condition requires precisely these
+copies in the corresponding row prefixes, and their total multiplicities
+leave none outside those prefixes. Conversely the all-copies conditions
+give those row prefixes. If $A_j$ is its residue after deletion,
+Lemma~\ref{rows} gives the output
+\[
+                   \ins(A_L\cdots A_1\,\rw(B)).
+\]
+This is the prescribed restricted katabolism, after turning the French
+diagram into English notation. Inducting over blocks proves that
+$\cat_P(\mu)$ is exactly the filter of \cite[(3.11)]{LLM}; no cells
+remain at the end, since every letter has been deleted with its full
+multiplicity.
+
+\subsection{Two tail tableaux}
+
+Let $\sigma_i$ be the simple crystal reflection on letters $i,i+1$:
+cancel successive adjacent $(i+1,i)$ pairs in the restricted row
+word, and exchange the multiplicities on the remaining increasing
+subword. Write $R=\sigma_{n-1}\cdots\sigma_1$ acting rightmost
+first. Let $D(T)$ be $RT$ with all $n$'s removed. These cells form
+a horizontal strip of size $\mu_1$. Restoring the strip in all
+possible ways and applying $R^{-1}$ is precisely the promotion in
+\cite[(3.1)]{LLM}. Thus the inverse on a specified output is forced.
+
+Write $\tail=(\mu_2,\ldots,\mu_n)$ and $h'_i=h_{i+1}-1$.
+Let $K_1(T)$ be the first-row removal followed by full rectification
+and relabelling the remaining letters down by one.
+Lemma~\ref{rows} gives
+\[
+          T\in\cat_Q(\mu)\quad\Longleftrightarrow\quad
+             K_1(T)\in\cat_{h'}(\tail).
+\]
+Here the extra empty position may be dropped: both after rectification
+and later on the tail there are at most $n-1$ letters in the alphabet
+and an extra empty row simply passes the carrier.
+
+\begin{lemma}\label{carrier}
+For any tail boundary $h'$ and positive partition content $\mu$ of
+length $n\ge2$,
+\[
+ K_1(T)\in\cat_{h'}(\tail)\quad\Longleftrightarrow\quad
+       D(T)\in\cat_{h'}(\tail).
+\]
+\end{lemma}
+\begin{proof}
+For $n=2$ both tests pass. For $n\ge3$, first assume
+$\mu_1>\mu_2$. We detail the parameter choices in Choi's carrier
+argument, since we need both implications. Use alphabet $[n]$ and
+$p=n-1$ tail factors, in the convention of \cite[\S4]{Choi}.
+For a tabloid $A$, $\inv(A)$ lists factors in reverse letter order,
+the factor of $j$ recording in increasing order the row positions of
+all $j$'s. The recording tableau satisfies
+$\rec(\inv(A))=\ins(\rw(A))$ by \cite[(4.7)]{Choi}. Write
+\[
+ \inv(T)=\tau x\otimes 1^{\mu_1},\qquad
+ \mathcal R(\tau x\otimes 1^{\mu_1})=y\otimes v(x)
+\]
+where $\tau(i)=i+1$ for $i<n$, $\tau(n)=1$, and each factor
+is sorted again. The map $\mathcal R$ moves the one-row carrier
+through the other factors by the combinatorial $R$-matrix.
+If $\pi$ drops the rightmost factor (letter 1), then
+$x=\tau^{-1}\pi\inv(T)$. Thus the residual first row moves to
+position $n$, each other row $i$ moves to $i-1$, and the remaining
+letters are indexed from 1 again. Sorting within each factor gives
+exactly the tabloid for $K_1$ before rectification. Consequently
+$\rec(x)=K_1(T)$. By \cite[(5.5)]{Choi},
+\[
+ \rec(v(x))=w_0^{(n-1)}
+   \big((w_0^{(n)}T)_{\le n-1}\big)=D(T).
+\]
+Indeed $w_0^{(n)}=w_0^{(n-1)}R$, and reflection on the first $n-1$
+letters commutes with restriction to them.
+
+Set $Y=\calD_{\Psi(h'),\tail}$, the DARK subset on the tail.
+By \cite[Proposition~4.8 and Lemma~5.4]{Choi} it is a union of
+classical components, indexed by exactly $\cat_{h'}(\tail)$, and
+satisfies condition (5.3) there with $a=\mu_2$. Since $2\le p<n$
+and the carrier has length $\mu_1>\mu_2$, the equivalence in
+\cite[Proposition~5.5]{Choi} is applicable to $x$: we have
+$x\in Y$ if and only if $v(x)\in Y$. In particular there is no
+assumption here that $T$ has passed the test for $h$. Merely citing
+the necessary condition in \cite[Lemma~5.6]{Choi} would not suffice.
+
+For equality of the first two parts, work in arrays of row
+multiplicities. On any fixed alphabet and number of positions,
+success of a fixed boundary test is simultaneous vanishing of
+finitely many nonnegative integers: the forbidden copies off the
+first row at each stage. Continue the sweep even when a test fails,
+deleting all copies of the stage letter. Each output coordinate is
+an expression in input coordinates, zero, addition, subtraction,
+minimum and maximum. For a pair sweep this follows from the
+recurrence in Lemma~\ref{rows}. For a reflection, use the usual
+cancellation counts, adding and cancelling the available pairs by
+minimum, and distribute the unpaired multiplicities back in row
+order. Equivalently use \cite[Lemma~5.12 and its sequel]{Choi}.
+All these operations commute with positive integer scaling.
+
+For any such expression $f$ and fixed arrays $A,E$ we have
+\begin{equation}\label{ray}
+                 f(mA+E)=m f(A)+c\qquad(m\gg 0)
+\end{equation}
+with $c$ fixed. This follows by induction on expressions: the
+minimum or maximum of two affine functions of $m$ is eventually
+the one selected by their slopes, breaking a tie by the constant
+terms. In particular vanishing for all sufficiently large positive
+integers $m$ implies vanishing at $A$, by subtracting consecutive
+values.
+
+If $K_1(T)$ passes, take $T_m$ to be $mT$ with a single extra 1 at
+the start of the top row. This is semistandard, as old top entries
+can only decrease at fixed positions. The first multiplicity now
+exceeds the second and $K_1(T_m)=mK_1(T)$ exactly. By the strict
+case $D(T_m)$ passes. Apply \eqref{ray} to its test to get the
+claim for $D(T)$. Conversely, if $D(T)$ passes, append one $n$ to
+the top row of $m RT$ and apply $R^{-1}$ to obtain $S_m$. This
+too is semistandard with content
+$(m\mu_1+1,m\mu_2,\ldots,m\mu_n)$, but now $D(S_m)=mD(T)$
+exactly. The strict case gives success for $K_1(S_m)$. Apply
+\eqref{ray} to the composite of $R^{-1}$ with that test, along the
+ray based at $RT$, obtaining success at $T$.
+
+The tail boundary stays fixed through both perturbations. Any
+auxiliary tableau width bound in \cite[\S5.3]{Choi} may be chosen
+separately for each input. We do not change the original level $k$
+and do not invoke a converse restricted to strictly decreasing
+content at a tied partition.
+\end{proof}
+
+The lemma is about membership, not tableau equality: at $k=2$ the
+tableau with rows $15/27/3/4/6$ has $K_1(T)=156/2/3/4$ and
+$D(T)=15/2/3/4/6$, and both tail tests pass.
+
+\begin{proof}[Proof of Theorem~\ref{main} given Theorem~\ref{inter}]
+The empty tableau and one-letter cases are immediate. For $n\ge2$
+the partition inequalities imply $H_i<H_{i+1}$ before the cap, and
+the shifted boundary $H'$ is precisely the one for $\tail$ at the
+same $k$. By Theorem~\ref{inter} and Lemma~\ref{carrier} the original
+test is equivalent to passing the block filter and having
+$D(T)\in\cat_{H'}(\tail)$. By induction and the inverse promotion
+description this is exactly \cite[(3.12)]{LLM}.
+\end{proof}
+
+\section{A simultaneous crystal model}\label{sec:dark}
+
+To prove Theorem~\ref{inter}, choose a common alphabet size
+$L\ge n+2$. Use type $A_{L-1}^{(1)}$ with simple subscripts read
+modulo $L$. Work in Kashiwara tensor order, reversing the lists of
+factors in \cite{Choi}. Write $F_i$ for closure by all defined powers
+of the lowering operator $f_i$, including the zeroth power. A written
+word denotes composition from right to left. Let $w_0$ be the finite
+longest element on $L$ letters. Set $\mu_{n+1}=0$ and
+$\lambda_i=(\mu_i-\mu_{i+1})\Lambda_i$; let $u_i$ be the highest
+element of $B(\lambda_i)$. For $1\le r<n$ put
+\[
+ V_r(h)=s_{r+L-1}s_{r+L-2}\cdots s_{h_r+1}.
+\]
+In the common tensor product consider
+\begin{equation}\label{ambient}
+ E_h=F_{w_0}\big(u_1\otimes
+ F_{V_1(h)}\big(u_2\otimes\cdots F_{V_{n-1}(h)}(u_n)\big)\big).
+\end{equation}
+There are exactly $n$ factors even though $L>n$. A zero difference
+of consecutive parts gives a trivial factor.
+
+\begin{lemma}\label{simultaneous}
+The equality $E_h=E_P\cap E_Q$ implies
+$\cat_h(\mu)=\cat_P(\mu)\cap\cat_Q(\mu)$.
+\end{lemma}
+\begin{proof}
+By \cite[Definition~4.5 and Proposition~4.8]{Choi}, using
+\cite[Theorem~6.21 and Proposition~6.15]{BMP}, each DARK subset
+$\calD_{\Psi(h),\mu}$ is the union of the nonempty classical
+components indexed by exactly the tableaux in $\cat_h(\mu)$.
+These components are the same recording fibers for all three
+boundaries. Adjoin the fixed highest vertex of $B(\mu_1\Lambda_0)$
+to the row product. The embedding of
+\cite[Theorem~3.6 and Corollary~3.11]{Bla} is a \emph{single}
+injection: its construction in (3.1) there precedes the choice of
+the Weyl words. Its images for our three subsets are \eqref{ambient}
+with their respective boundaries.
+
+More explicitly, the words before rotation are $w_1=w_0$ and
+$w_{r+1}=s_{L-1}\cdots s_{d_r}$, with the $n-1$ values of $d_r$
+from \cite[Definition~4.5]{Choi}. Commuting all diagram rotations
+through the factors via $\tau F_i=F_{i+1}\tau$, each initial
+$(\mu_i-\mu_{i+1})\Lambda_1$ is rotated $i-1$ times and the word
+$w_{r+1}$ is shifted by $r$. It ends at $d_r+r=h_r+1$ and begins
+at $L+r-1$, as asserted. Restriction to the derived quantum affine
+algebra does not identify vertices having the same projected
+weight. Thus the full path realization may be used. Pulling back
+the asserted equality through the injection now proves the lemma.
+\end{proof}
+
+\section{Rank calculus on the affine window}\label{sec:rank}
+
+Write $W$ for the affine permutations of period $L$: bijections of
+$\Z$ with $w(i+L)=w(i)+L$ and
+$\sum_{i=1}^L w(i)=L(L+1)/2$. The rank matrix, with value cutoff
+first and position second, is
+\[
+           X_w(j,c)=\#\{i>c:w(i)\le j\}.
+\]
+Write $X\Le Y$ for pointwise comparison. This is the usual rank
+convention for Bruhat comparison, up to complementing the counts;
+we will use only the displayed definition and elementary comparisons.
+
+\begin{lemma}\label{normal}
+The rank matrices are exactly the integer arrays $X$ satisfying the
+following conditions.
+\begin{enumerate}
+\item $X(j+L,c+L)=X(j,c)$.
+\item A unit increase in $c$ decreases the entry by zero or one;
+      a unit increase in $j$ increases it by zero or one.
+\item For $j\le k$ and $c\le d$,
+\[
+             X(j,c)+X(k,d)\le X(j,d)+X(k,c).
+\]
+\item For each $c$ the two tails, as $j$ tends to $-\infty$ and
+$+\infty$, are respectively $0$ and $j-c$.
+\end{enumerate}
+We call such an array a normal sheet.
+\end{lemma}
+
+\begin{proof}
+For a permutation the third property follows by counting the strip
+$c<i\le d$, the first two by bijectivity and periodicity. For the
+tails the image of $(c,c+L]$ contains one value from every residue,
+say $z_a$ indexed by $a=1,\ldots,L$. The image of $(c,\infty)$
+consists of their nonnegative translates by $L$. Its count up to
+large $j$ is
+\[
+ \sum_{a=1}^L \big(1+\lfloor(j-z_a)/L\rfloor\big)
+      =j-\sum_{a=1}^L(z_a-a)/L=j-c.
+\]
+The last equality uses the normalized window sum, translated by $c$.
+The same calculation shows that the right tail at cut zero forces
+normalization.
+
+Conversely the difference $X(j,c)-X(j,c+1)$ is nondecreasing in
+$j$, takes only values $0,1$ and has both tails. Name its first
+one $w(c+1)$. This rule gives a periodic map. At a fixed cutoff $j$,
+condition 4 and simultaneous translation show that $X(j,c)$
+is zero far to the right in position, and $j-c$ far to the left.
+Telescoping the adjacent differences therefore gives exactly the
+stated count. For any fixed $j$, the number of occurrences of $j$
+in an interval $(c,d]$ is
+\[
+       X(j,c)-X(j-1,c)-X(j,d)+X(j-1,d).
+\]
+It is at most one and equals one for sufficiently distant endpoints.
+This gives bijectivity, and the preceding normalization argument
+finishes the proof.
+\end{proof}
+
+At a mark $r$, the right parabolic stabilizer of $\Lambda_r$ permutes
+the positions in $(r,r+L]$, repeating the permutation periodically.
+Indeed the simple generators except $s_r$ swap consecutive positions
+within this window. Its right cosets are specified by the \emph{set}
+of window images, or equivalently by the column $X(\cdot,r)$. The
+column gives all tail membership indicators by differencing in $j$;
+subtracting the translated tail removes all but the window. Conversely
+the window determines its whole tail.
+
+\subsection{Three elementary comparison maps}
+
+Define $\Rs_t$ on the position columns $c\equiv t\bmod L$ only:
+\[
+   \Rs_t X(j,c)=\min\{X(j,c-1),X(j,c+1)+1\}.
+\]
+This puts the larger of the neighboring letters first. Define $\Us_s$
+and $\Ls_s$ on the cutoff rows $j\equiv s\bmod L$ only:
+\begin{align*}
+ \Us_s X(j,c)&=\min\{X(j-1,c)+1,X(j+1,c)\},\\
+ \Ls_s X(j,c)&=\max\{X(j-1,c),X(j+1,c)-1\}.
+\end{align*}
+Every unmentioned entry is unchanged. At active $j$, the two
+successive increments in a fixed column record whether $j,j+1$
+belong to the tail. The upper map puts a $1$ first in a mixed pair,
+and the lower map puts it last. All active pairs have the same
+relative order of their two preimages, by periodicity. Thus each
+cutoff map either leaves the permutation unchanged or exchanges all
+these pairs of values. In particular all three maps preserve normal
+sheets.
+
+\begin{lemma}\label{adj}
+For normal sheets the maps are monotone, $\Ls_s X\Le X\Le\Us_s X$,
+and
+\[
+ \Ls_s X\Le Y\ \Longleftrightarrow\ X\Le\Us_s Y,\qquad
+ \Rs_t\Us_s X=\Us_s\Rs_t X.
+\]
+With $I(j,c)=\max(0,j-c)$ the identity rank we have
+$\Rs_s I=\Us_s I$ and $\Us_s^2=\Us_s$.
+\end{lemma}
+
+\begin{proof}
+The order comparisons follow directly from the formulas. For
+adjunction, both inequalities require $X\Le Y$ on nonactive rows.
+At an active $j$ this comparison on its two neighbors already
+implies both required inequalities by the unit increments.
+Commutation at a doubly active cell is expansion of the two nested
+minima, yielding the same four terms; elsewhere it is immediate.
+The identity formulas follow by substitution, since comparing one
+pair leaves its neighbors unchanged as cutoff rows.
+\end{proof}
+
+\section{Lifting several directions at one mark}\label{sec:lift}
+
+Realize the factors of \eqref{ambient} as highest-weight LS paths,
+using the standard Littelmann path model, concatenation and root
+operators; see \cite[\S3.2]{KRV} for the integrality properties.
+For a fixed tuple of paths, make a word read from left to right:
+the finite longest prefix in \eqref{ambient}, mark 1, $V_1(h)$,
+mark 2, and so on. Each mark is replaced by the ordered list of
+directions of its path. A zero factor gives no directions. Each
+nonzero direction is determined by the coset for $\Lambda_r$ and
+therefore by a column as above. For each already specified LS path, the
+fixed positive factor $\mu_r-\mu_{r+1}$ is absorbed into segment duration.
+This does not assert that rescaling preserves the permitted LS breakpoints
+or chains.
+
+A word is \emph{liftable} if the following instructions can be
+carried out. Start at $I$. A letter $s_t$ changes the current upper
+bound $X$ to $\Rs_t X$. At each direction at mark $r$, choose
+\emph{any} normal sheet $U\Le X$ having the required column at $r$
+and set the new bound to $U$. The zero-length word is always
+liftable. For the finite longest prefix one may use the decreasing
+passes
+\[
+  (L-1,\ldots,1),\ (L-1,\ldots,2),\ \ldots,\ (L-1).
+\]
+They move the largest remaining letter to the first remaining position
+at each pass, giving the finite reverse window.
+
+\begin{proposition}[Word criterion]\label{word}
+A given tuple of LS paths belongs to $E_h$ if and only if its
+marked word is liftable.
+\end{proposition}
+
+\begin{proof}
+We give the argument to cover repeated directions and arbitrary
+affine marks; compare the lift principle in \cite[\S2]{LLMa}.
+Increasing an input bound cannot harm a feasible suffix, by
+monotonicity. Splitting a direction into two copies leaves feasibility
+unchanged: repeat the same lift, or in the opposite direction keep
+the first and larger of the two bounds.
+
+Fix a simple index $s$. For a column at mark $r$ let $z_a$ denote
+its window representative of residue $a$. The pairing of the
+direction $w\Lambda_r$ with the simple coroot at $s$ is
+\begin{equation}\label{slope}
+                   \frac{z_s-z_{s+1}+1}{L},
+\end{equation}
+where subscripts are residues, not the values being subtracted.
+Indeed the expression gives $\delta_{sr}$ at the identity and
+transforms by the simple reflection rule when neighboring residue
+classes are exchanged: $z_s,z_{s+1}$ become $z_{s+1}-1,z_s+1$.
+The same quotient is the sum, over $j\equiv s\bmod L$, of
+the tail indicator of $j+1$ minus that of $j$. These differences
+are eventually zero at either end and all nonzero differences
+have the same sign. Consequently a positive slope gives an active
+$(0,1)$ increment pair in the column, so every lift $U$ satisfies
+$\Ls_s U=U$; a negative slope gives $\Us_s U=U$. With zero slope
+both operations preserve the prescribed column, though they may
+change the lift. On a nonpositive slope the reflected direction is
+represented by $\Ls_s U$, on a nonnegative slope by $\Us_s U$.
+
+Use the height function of the concatenated path for $s$. Its local
+minima are integral, including at joins because the individual
+endpoints have integral pairings. Write $H$ for this height and $m$ for
+its minimum. When $H(1)>m$, $f_s$ reflects from the last occurrence of $m$
+to the next $m+1$. When $m<0$, $e_s$ reflects from the last preceding
+$m+1$ to the first occurrence of $m$.
+The reflected slopes are nonnegative before applying $f_s$, and
+nonpositive before applying $e_s$. Otherwise a strict fall on the
+first stretch, or a strict rise on the second, would force a local
+minimum strictly between $m$ and $m+1$. Split partial segments at
+the endpoints. For $e_s$ extend the stretch forward through zero
+slopes, stopping \emph{before} the next positive segment or at the
+end. For $f_s$ extend it backwards through zero slopes, stopping
+\emph{after} the preceding negative segment or at the beginning.
+Neither extension changes the path. The suffix beyond the reflection
+is only translated, so its directions do not change. Splits and
+merges of equal directions are within a single factor, never across
+an intervening $V_r$ or a factor boundary.
+
+We verify the local lift rules explicitly.
+\begin{enumerate}
+\item Applying $e_s$ preserves liftability. On the affected interval
+replace the lift at each direction by its lower comparison
+$\Ls_s U$. At the entrance the new bound need only be at least
+the old bound after shrinking. More precisely let $X,Y$ denote
+the old and new upper bounds, respectively. Start with $X=Y$;
+maintain $X\Le\Us_s Y$. This persists across comparison letters
+by Lemma~\ref{adj}. If $U\Le X$ is chosen, the new choice
+$\Ls_s U\Le Y$ is legal by adjunction. Also
+$U\Le\Us_s(\Ls_s U)$ by the same adjunction. At the exit, if a
+positive slope follows, its old lift is already fixed by $\Ls_s$,
+so we can resume the original choices.
+\item If the word begins with the letter indexed by $s$, applying $f_s$ also preserves
+liftability. Here maintain $\Us_s X\Le Y$ and replace $U$ by
+$\Us_s U$. At the entrance the last negative lift is fixed by
+$\Us_s$, or else the first letter has given the fixed bound
+$\Rs_s I=\Us_s I$. Intervening letters commute with $\Us_s$.
+The exit is valid because the new bound dominates the old one.
+\item At an $e_s$-highest tuple with initial letter of index $s$, the letter
+may be deleted. The first nonzero slope, if any, is positive:
+the height starts at zero and is nonnegative. Begin the first
+argument with $X=\Rs_s I=\Us_s I$ and $Y=I$, using it through
+the initial zero slopes and stopping at the first positive one.
+\end{enumerate}
+
+Induct on the number of ordinary letters and factors. An initial
+factor with no preceding letter must be highest: any lift below
+$I$ is $I$ by the two tail and slope bounds, forcing every
+direction of that factor to be its straight highest direction.
+Removing the factor leaves the same bound. If a letter of index $s$
+comes first, a liftable tuple can be raised to the top of its
+finite $s$-string, and that initial letter then deleted by rules
+1 and 3. By induction the top tuple belongs to the remaining
+expression, hence the original tuple belongs to its $F_s$-closure.
+Conversely a tuple from the remaining expression is still
+liftable after prepending that letter since $\Rs_s I\ \succeq I$; rule 2
+gives its entire lowering closure.
+
+Only the comparisons forget breakpoints. The raising chain and
+its reverse always use the same actual paths, not new paths with
+the same sequence of directions. This point is essential when a
+root operator cuts a segment at a fractional time.
+\end{proof}
+
+\section{The greatest permissible lift}\label{sec:clip}
+
+Let $X$ be a normal upper bound at mark $r$. Let $A$ be the
+required column from some normal sheet at $r$, and set
+$Z(j)=A(j-L)$, the forced column at $r+L$. Define
+\[
+ K(j,b)=\max\{A(j)-A(b),\,Z(j)-Z(b)\}.
+\]
+
+\begin{lemma}[Simultaneous column construction]\label{clip}
+A lift at this direction exists exactly when $A(j)\le X(j,r)$
+for all $j$. When it exists, the greatest such lift has ranks
+\begin{equation}\label{formula}
+ C_A(X)(j,c)=\min_{b\in\Z}\{X(b,c)+K(j,b)\},\qquad r\le c\le r+L,
+\end{equation}
+extended by simultaneous periodicity.
+\end{lemma}
+\begin{proof}
+Necessity is clear. For sufficiency, the hypothesis also implies
+$Z(b)\le X(b,r+L)$ by periodicity. Every summand on the right of
+\eqref{formula} is at least both $Z(j)$ and $A(j)-(c-r)$ by the
+position slope bounds. The integer minimum is therefore attained.
+Denote it by $U(j,c)$. Substituting $b=j$ gives $U\Le X$ in the
+strip. The difference $A-Z$ is nondecreasing by the third condition
+in Lemma~\ref{normal}. Thus the first term of $K$ applies for
+$b\le j$ and the second for $b\ge j$. Substitution of $b$ far to
+either side gives
+\[
+            U(j,c)\le A(j),\qquad
+            U(j,c)\le Z(j)+(r+L-c).
+\]
+These bounds prove equality with the required endpoints, so the
+periodic extension agrees at the seam. They also give the two tails:
+on the far left use $Z\le U\Le X$ and on the far right use
+$A(j)-(c-r)\le U(j,c)\le X(j,c)$.
+
+The unit slopes for $U$ follow by using a minimizer from one
+argument at the other: each summand has the required slopes in
+both variables. We must also check simultaneous realization of the
+columns. The kernel $K$ satisfies the same Monge inequality as $X$:
+subtracting $Z(j)-Z(b)$ reduces it to
+$\max\{D(j)-D(b),0\}$ for nondecreasing $D=A-Z$.
+For $j\le k$, $c\le d$, let $b,t$ attain the minima for
+$U(k,c),U(j,d)$ respectively. If $b\le t$, the Monge inequality
+for $K$ bounds $U(j,c)+U(k,d)$ by using $b,t$ respectively. If
+$t\le b$, use $t,b$ respectively and apply the Monge inequality
+to $X$. In either case
+\[
+                 U(j,c)+U(k,d)\le U(k,c)+U(j,d).
+\]
+Adjacent positions across a seam are covered by simultaneous
+translation. Summing adjacent inequalities handles arbitrary
+positions, and Lemma~\ref{normal} now realizes $U$.
+
+Finally let $V\Le X$ be any normal lift with the same column.
+For $b\le j$ the Monge inequality for $V$ between $r,c$ gives
+$V(j,c)-V(b,c)\le A(j)-A(b)$. For $j\le b$ use $c,r+L$ to get
+the upper bound $Z(j)-Z(b)$. Thus
+$V(j,c)\le X(b,c)+K(j,b)$ for every $b$, proving maximality.
+\end{proof}
+
+Since every comparison is monotone, a feasible suffix remains
+feasible after a direction if we make the greatest choice there
+instead of any smaller one. We may therefore process all three
+words by taking these successive maxima. Neither commutation of
+arbitrary intersections with projection nor an exchange of
+independently feasible but incompatible columns is being assumed.
+
+\section{The three-word invariant}\label{sec:invariant}
+
+At the $r$th mark keep the chart $[r,r+L]$. On this chart the
+decreasing pass $V_r$ with endpoint $a$ acts on a sheet $X$ by
+\begin{equation}\label{scan}
+ B_a(X)(j,c)=
+ \begin{cases}
+ X(j,c),&c\le a,\\
+ \min\{X(j,c-1),\,X(j,r+L)+r+L-c\},&a<c\le r+L.
+ \end{cases}
+\end{equation}
+Indeed the individual comparisons run from $r+L-1$ down to
+$a+1$. At $r+L$ the expression gives the old value. Moving left
+one step and substituting the next computed value into the
+comparison, the extra candidate $X(j,c)+1$ is redundant because
+$X(j,c-1)\le X(j,c)+1$. Note that the pass is inflationary and
+fixes both $a$ and $a+L$. A final dummy pass after the last mark
+can be made or omitted: it never constrains existence.
+
+For a fixed tuple use $X,Y,Z$ for the current upper bounds under
+$h,P,Q$, respectively; $Z$ here is not the right endpoint of
+Section~\ref{sec:clip}. We show that if both relaxed words are
+liftable, then the original word is liftable and at every stage
+\begin{equation}\label{meet}
+                   X(j,c)=\min\{Y(j,c), Z(j,c)\}.
+\end{equation}
+A second assertion carries the induction. After the $r$th pass,
+put $E=P_r$, and let $t_E(c)$ be the least integer at least $c$
+congruent to $E$ modulo $L$. If $E<n$, then
+\begin{equation}\label{sat}
+ Z(j,c)>Y(j,c)\quad\Longrightarrow\quad
+ Y(j,c)=Y(j,t_E(c))+t_E(c)-c.
+\end{equation}
+We retain this last assertion at the subsequent mark, with the
+same $E$ until the next pass. By unit slopes, saturation to one
+position implies saturation to every intervening position. Both
+assertions are invariant under simultaneous translation of the
+two indices, so it suffices to prove them on a single chart.
+
+\subsection{Processing a direction}
+
+If the two relaxed words admit $A$, \eqref{meet} implies the
+original admits it. The identical position-independent kernel in
+\eqref{formula} commutes with taking the pointwise minimum:
+the minimum of the two minima is the minimum over both choices.
+This proves \eqref{meet} for the resulting sheets.
+
+Suppose \eqref{sat} holds with current endpoint $E<n$ and, after
+clipping at $r$, $Z'(j,c)>Y'(j,c)$ in the chart. Choose $b$
+attaining the minimum for $Y'(j,c)$. Using the same $b$ for $Z'$
+shows $Z(b,c)>Y(b,c)$. Put $d=\min(t_E(c),r+L)$. Old saturation
+and another substitution of $b$, now at $d$, give
+\[
+      Y'(j,c)=Y(b,d)+d-c+K(j,b)\ \ge\ Y'(j,d)+d-c.
+\]
+By unit slopes this is equality. If $d=r+L$, the right endpoints
+of $Y'$ and $Z'$ agree, so the same slope bound for $Z'$ rules out
+strict excess. Otherwise $d=t_E(c)$, giving \eqref{sat}. The
+argument applies to any number of successive directions.
+
+\subsection{Starting the first pass}
+
+Initially all sheets are the rank of the finite reverse window,
+so \eqref{meet} holds. This common sheet $U$ has the following
+property at fixed $j$:
+\[
+ 2\le c\le d\le L,\quad U(j,c)<U(j,c-1)
+   \quad\Longrightarrow\quad U(j,c)=U(j,d)+d-c.
+\]
+Indeed the window is decreasing. The property persists through
+every clip at the first mark: a minimizer $b$ at a strict drop
+of the new column at $c$ forces an old strict drop at cutoff $b$
+by substitution at $c-1$. Transfer the old equality through the
+same minimizer at $d$ and use the unit slopes.
+
+Now $h$ and $P$ have common endpoint $E=h_1$; $Q$ has endpoint
+one. Its additional increases are possible only at
+$2\le c\le E$, by \eqref{scan}. Thus \eqref{meet} holds.
+A strict increase requires a strict drop of the old sheet between
+$c-1,c$, hence saturation from $c$ to $E$ by the property just
+proved. This interval is unchanged by the $P$ pass, proving
+\eqref{sat}.
+
+\subsection{Subsequent passes}
+
+Take $r\ge2$, write $F=P_{r-1}$, $E=P_r$, $a=h_r$, and
+suppress $j$. If $F=n$, all three passes agree and only
+\eqref{meet} is required. Otherwise there are two cases:
+\[
+ \begin{array}{ll}
+  \text{same block:}&F=E\ge r,\qquad E<a,\\
+  \text{new block:}&F=r-1,\qquad E=a .
+ \end{array}
+\]
+The strict inequality in the first case follows from growth before
+the cap. Use primes for the updated sheets.
+
+For $r\le c\le E$ nothing changes. Where $Z>Y$, old saturation
+extends at least to $E$: in a new block its old destination is
+$F+L\ge E$. Therefore both assertions hold on this interval.
+
+For $E<c\le a$, possible only within the same block, only $Y$
+can change. If $Z\le Y$ the minimum is still $Z$. Otherwise
+old saturation extends to $E+L$. This endpoint stays fixed under
+the $P$ pass; inflation and the unit slopes force $Y'(c)=Y(c)$
+and saturation to the same endpoint. This proves both assertions
+here as well.
+
+For $a<c\le r+L$ all three use the same minimum expression
+in \eqref{scan}, proving \eqref{meet}. For \eqref{sat} we only
+need consider $E<n$ and $Z'(c)>Y'(c)$. We claim
+\[
+               Y'(c)=Y(r+L)+r+L-c .
+\]
+If the first term $Y(c-1)$ in \eqref{scan} were strictly smaller,
+we would have $Z(c-1)>Y(c-1)$. In the same block
+$c-1\ge a>E$, so that old saturation gives
+\[
+ Y(c-1)=Y(E+L)+E+L-c+1>Y(r+L)+r+L-c
+\]
+by the unit slopes. In a new block $E\le c-1\le F+L$, and
+\[
+ Y(c-1)=Y(F+L)+F+L-c+1\ge Y(r+L)+r+L-c
+\]
+by $r=F+1$ and monotonicity. At $c-1=F+L$ the displayed
+equality is tautological; all that is needed is
+$Y(F+L)\ge Y(r+L)$. Both cases contradict strict smallness.
+
+The claim and strict excess imply $Z(r+L)>Y(r+L)$, by the second
+term of \eqref{scan} for $Z'$. Old saturation from $r+L$ extends
+at least to $E+L$: the old destination in a new block is $F+2L$,
+and otherwise $E+L$. The $P$ pass fixes $E+L$. Substitution in
+the claim yields $Y'(c)=Y'(E+L)+E+L-c$. This finishes the
+induction on the chart, hence on all positions.
+
+\begin{proof}[Conclusion of Theorem~\ref{inter}]
+By Lemma~\ref{clip} and the invariant, every tuple liftable for both
+relaxed words is liftable for the original. Conversely each $h$ pass
+is a prefix of the corresponding $P$ and $Q$ passes, so the added
+letters can act by zeroth powers. Proposition~\ref{word} gives
+$E_h=E_P\cap E_Q$. Lemma~\ref{simultaneous} now gives exactly the
+claimed intersection of tableau sets.
+\end{proof}
+
+\section{Scope and verification}\label{sec:scope}
+This argument concerns the literal super-atom recursion
+\cite[(3.12)]{LLM} and the displayed set in \cite[(2.16)]{BMP}.
+No identification of unrelated notions of atomic bases is asserted.
+The strict carrier input is from a preprint, \cite{Choi}. The
+two different perturbations in Lemma~\ref{carrier} and the
+simultaneous rank argument are given here; an earlier lift criterion
+with different hypotheses is not being used as a black box.
+
+\subsection{An independent tableau-level formal proof}
+\label{sec:kernel}
+The earlier checked rank theorem
+\texttt{Superatom.rankIntersection} covers normal sheets, the direction
+lists at each mark (including repetitions), and admissible stopping
+schedules. It does not by itself verify the identification of recording
+components or the carrier proof above. The separate formal development
+has a different intermediate argument, using a physical carrier on
+row-count arrays, and has the following endpoint (shown with
+ASCII variable names):
+\begin{verbatim}
+Superatom.Tableaux.Paper.original_tableaux
+  (k e n : Nat) (mu : Content) (h : Shape k n mu) :
+  sourceKat k n e mu = paperAtom k n mu
+\end{verbatim}
+This is equality of predicates on the same board for every permitted
+content. It is neither a statement about ranks alone nor equality of
+the two intermediate tail tableaux.
+
+\paragraph{Board encoding.}
+Take $n$ to be the number of positive parts, $e=\ell-n$, and label
+positions and letters from zero. The entry $x_{ij}$ counts letters
+$j+1$ in row $i+1$. Such a board recovers each row by sorting its
+multiplicities. Nonnegative entries supported on $[0,n)^2$ encode a
+straight tableau precisely when
+\[
+  \sum_{a\le j}x_{i+1,a}\ \le\ \sum_{a<j}x_{i,a}
+  \qquad\text{for every }i,j.
+\]
+Indeed, for any lower-row cell with letter $j+1$, the inequality
+places at least as many strictly smaller letters above it as there are
+lower letters at most $j+1$; the converse follows by counting those
+matched upper cells. Large $j$ gives the shape condition. The
+predicate \texttt{Shape} restricts the content to a weakly decreasing
+positive prefix of length $n$, bounded by $k$, and zero elsewhere.
+There is no other condition on the content or on $e$.
+
+\paragraph{The two definitions.}
+The left predicate \texttt{sourceKat} starts with a straight board
+of that content and uses the pair sweep on its $n+e$ row positions.
+The number of untouched rows after moving the residue of the first
+row to the last position is $s_i-1$, not $s_i$ or the absolute
+boundary $i+s_i-1$. The formal implementation shifts the surviving
+letter names down by one rather than retaining their original values;
+checking the current smallest scheduled label is the same in either
+convention. In the pair step it inserts the lower-row word followed by
+the upper-row word. Thus the comparison with the published column
+insertion uses exactly the interface just verified in
+Section~\ref{sec:start}.
+
+The right predicate \texttt{paperAtom} is the literal LLM recursion.
+It first describes witnesses for a previous atom and a horizontal
+strip in the new largest letter, then rotates the adjacent labels
+in the output tableau and tests the restricted block filter there.
+Appending a largest-letter strip is exactly the interlacing
+condition that the new length of each lower row is at most the old
+length of the row above it. The adjacent reflections leave paired
+positions fixed; their unpaired word changes from $a^r b^s$ to
+$a^s b^r$. Within each cancellation round the adjacent $(b,a)$
+pairs are disjoint, so this round can be processed serially without
+changing its effect. The forward composition uses the highest adjacent pair
+first, as dictated by the rightmost action in \cite[(3.1)]{LLM}.
+For the filter, the residual word of the removed lower block comes
+before the word of the remaining upper rows in the French reading
+order. The formal Knuth generators are those of
+\cite[(2.10)]{LLM} (the second relation may be reversed under
+symmetric closure). These facts identify the endpoint with both
+source sets, rather than with alternative definitions using content
+or shape alone.
+
+\paragraph{Dependency and verification boundary.}
+The direct proof constructs one actual registered carrier, proves
+the physical tape and stream statements, and supplies the strict
+carrier comparison. It extends that comparison across tied first
+parts and supplies the carrier on each genuine block. The record
+comparison then uses the same tape on both sides, and the resulting
+tableau equality has only the displayed content hypothesis. These
+are the successive declarations in the final module before the
+endpoint; they are not postulates hidden in the theorem statement.
+The native proof does not certify each step of the affine
+crystal exposition in Sections~\ref{sec:dark}--\ref{sec:invariant}.
+The identification with the notation and operators of the two
+publications is the mathematical comparison in this paper.
+
+\medskip
+\noindent\textbf{Verification status.} \TableauKernelStatus{}
+All 43 logical modules passed, including 58 physical compilation
+units after partitioning the largest files. An independent import of
+the final declaration \texttt{original\_tableaux} gave exactly
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound},
+also reported by the compiling module. These are Lean's standard
+propositional extensionality, choice and quotient axioms. The 2,298
+imported axiom queries include repeated boundary probes. They are not
+2,298 distinct theorems and do not certify the separate affine exposition.
+
+For finite regression tests, the KR row-signature operators and
+rational path lowering rules were implemented separately. On
+$(\mu,L)$ equal to
+\[
+ ((1,1,1),5),\quad ((2,1,1),5),\quad ((2,2,1),5),\quad
+ ((3,2,1),5),\quad ((1,1,1,1),6),
+\]
+the full row product contains a total of $5{,}546$ objects. For
+every weakly increasing admissible boundary on each input, the
+recording-tableau test, direct saturations and affine representative
+test agreed, for $39{,}394$ comparisons. Further probes include
+$2{,}050$ one-step neighbors outside the maximal image. The computations
+probe direction, orientation and endpoint conventions; they play no
+role in passing to arbitrary size.
+
+\paragraph{Disclosure.}
+AI assistance was used in developing the mathematical argument,
+verification programs, formal proofs and exposition. The accompanying
+checks are internal reproducibility tests, not peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Bla}
+J.~Blasiak, \emph{The DARK side of generalized Demazure crystals},
+\href{https://arxiv.org/abs/2007.04888v2}{arXiv:2007.04888v2}, 2020.
+
+\bibitem{BMP}
+J.~Blasiak, J.~Morse and A.~Pun,
+\emph{Demazure crystals and the Schur positivity of Catalan functions},
+Invent.\ Math.\ \textbf{236} (2024), 483--547.
+\href{https://doi.org/10.1007/s00222-024-01237-5}{doi:10.1007/s00222-024-01237-5}.
+The conjecture is on p.~494 of the published version; its equation
+(2.16) is (2.14) in the \href{https://arxiv.org/abs/2007.04952v2}{second arXiv version}.
+
+\bibitem{Choi}
+H.~Choi, \emph{Rectangular symmetry for Catalan functions},
+\href{https://arxiv.org/abs/2610.21535v1}{arXiv:2610.21535v1}, 2026.
+
+\bibitem{KRV}
+M.~S.~Kushwaha, K.~N.~Raghavan and S.~Viswanath,
+\emph{A study of Kostant--Kumar modules via Littelmann paths},
+\href{https://arxiv.org/abs/1905.05302v3}{arXiv:1905.05302v3}, 2019.
+
+\bibitem{LLMa}
+V.~Lakshmibai, P.~Littelmann and P.~Magyar,
+\href{https://users.math.msu.edu/users/magyarp/papers/SMT-BS-LLM.pdf}%
+{\emph{Standard monomial theory for Bott--Samelson varieties}},
+author manuscript, 2000.
+
+\bibitem{LLM}
+L.~Lapointe, A.~Lascoux and J.~Morse,
+\emph{Tableau atoms and a new Macdonald positivity conjecture},
+\href{https://arxiv.org/abs/math/0008073v2}{arXiv:math/0008073v2}, 2001.
+\end{thebibliography}
+\end{document}
