@@ -1,5 +1,7 @@
 # Super atoms by intersection of marked affine words
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25192584.svg)](https://doi.org/10.5281/zenodo.25192584)
+
 A preprint and Lean 4 formalization of the **tableau-set equality** in Blasiak–Morse–Pun, Conjecture 2.22. This is not merely a coefficient identity, a bounded test, or a result only for rectangular weights.
 
 **Problem source:** [J. Blasiak, J. Morse and A. Pun, *Demazure crystals and the Schur positivity of Catalan functions*, Inventiones Mathematicae 236 (2024), 483–547, Conjecture 2.22, p. 494](https://doi.org/10.1007/s00222-024-01237-5). See published equation (2.16) and [the Lapointe–Lascoux–Morse definition of super atoms](https://arxiv.org/abs/math/0008073).

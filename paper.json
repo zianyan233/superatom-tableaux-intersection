@@ -1,0 +1,28 @@
+{
+  "title": "Super atoms by intersection of marked affine words",
+  "status": "preprint",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang"
+    }
+  ],
+  "date": "2026-12-14",
+  "version": "1.0.0",
+  "zenodoDoi": "10.5281/zenodo.25192584",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "Inventiones mathematicae 236 (2024) · Conjecture 2.22, p. 494",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00222-024-01237-5.pdf#page=12"
+    }
+  ],
+  "aiDisclosure": "AI assistance was used in the mathematical exploration, formalization, tests and exposition. The paper and code have not undergone journal peer review.",
+  "verification": "Lean 4.33.1 proves the original tableau-set equality directly. Fresh import confirms exactly the three standard axioms. The preprint's separate affine-rank argument is not certified by this Lean development.",
+  "verificationFiles": [
+    "lean/BMP/W85/U43.lean",
+    "verification/final-consumer.stdout.txt",
+    "verification/kernel_manifest.json"
+  ]
+}
